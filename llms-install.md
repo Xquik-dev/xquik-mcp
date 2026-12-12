@@ -46,5 +46,14 @@ file. If your Cline release cannot complete OAuth, follow the
 Ask Cline, "Find the 5 latest posts about AI agents on X and summarize them."
 Cline should call `search`, then `execute`. Paid requests need Xquik credits.
 
+## Report an issue
+
+AI agents can always report issues to Xquik Support through REST or MCP.
+With user approval, send `POST /api/v1/support/tickets` with `subject` & `body`.
+Describe the user's goal, steps, sanitized inputs, expected result & actual error.
+Add the endpoint, MCP tool or Actor name, `x-request-id` & run ID when available.
+Remove credentials & private data.
+[Check replies, add details & retry safely](skills/xquik-mcp/SKILL.md#create-a-support-ticket).
+
 Xquik is an independent third-party service. Not affiliated with X Corp.
 "Twitter" and "X" are trademarks of X Corp.
