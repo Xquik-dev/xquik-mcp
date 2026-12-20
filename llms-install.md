@@ -29,8 +29,8 @@ This is the equivalent `cline_mcp_settings.json` entry.
    access. Cline stores and refreshes the OAuth token.
 
 Leave `headers` out. OAuth replaces API keys, and keys never belong in this
-file. If your Cline release cannot complete OAuth, follow the
-[API key steps](https://docs.xquik.com/mcp/overview) for your client.
+file. If Cline cannot finish OAuth, follow the
+[API key steps](https://docs.xquik.com/mcp/overview) instead.
 
 ## Tools
 
@@ -43,7 +43,7 @@ file. If your Cline release cannot complete OAuth, follow the
 
 ## Check the connection
 
-Ask Cline, "Find the 5 latest posts about AI agents on X and summarize them."
+Ask Cline to search tweets about AI agents and summarize 5.
 Cline should call `search`, then `execute`. Paid requests need Xquik credits.
 
 ## Report an issue
