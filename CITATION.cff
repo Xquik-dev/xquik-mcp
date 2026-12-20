@@ -3,8 +3,9 @@ message: If you use Xquik Twitter MCP server, cite it using this metadata.
 title: Xquik Twitter MCP server
 type: software
 abstract: >-
-  Twitter MCP server & X MCP plugin for Xquik. AI agents search tweets and
-  read profiles, followers & trends through the Xquik X Twitter data API.
+  Twitter MCP server & X MCP plugin for Xquik.
+  AI agents search tweets & posts through the Xquik X (Twitter) data API.
+  Read profiles, followers & trends over Streamable HTTP MCP.
 authors:
   - name: Xquik
     website: https://xquik.com
@@ -15,7 +16,11 @@ keywords:
   - Xquik
   - Twitter MCP
   - X MCP
+  - Twitter MCP server
+  - X MCP server
   - MCP server
   - model context protocol
   - X API
+  - Twitter API
+  - X (Twitter) data API
   - AI agents

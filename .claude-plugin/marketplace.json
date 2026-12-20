@@ -5,7 +5,7 @@
     "email": "support@xquik.com"
   },
   "metadata": {
-    "description": "Xquik's X Twitter data API plugin.",
+    "description": "Xquik's X (Twitter) data API & MCP server plugin.",
     "version": "1.0.1"
   },
   "plugins": [

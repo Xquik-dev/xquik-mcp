@@ -1,13 +1,15 @@
-# X (Twitter) MCP Server & Data API by Xquik
+# X (Twitter) MCP server & data API by Xquik
 
-[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)\
+[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
+
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 This MCP server connects your agent to Xquik.
 
-Use this X (Twitter) MCP server by Xquik to search X (Twitter) & export followers.
+Use this X (Twitter) MCP server by Xquik to search tweets & export followers.
 Your agent can also monitor accounts, post & send DMs from a connected account.
 
-Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
+Xquik is the world's fastest and cheapest X (Twitter) scraper service.
+It returns the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
 Xquik charges only for delivered, unique, filter-matching results and never pads rows.
 Xquik is independent and not affiliated with X Corp.
@@ -114,6 +116,11 @@ The plugin's `xquik-mcp` Skill teaches your agent the tools, costs & confirmatio
 - The [privacy policy](https://xquik.com/en/privacy) and [terms](https://xquik.com/en/terms) cover what Xquik stores.
 
 ## Questions
+
+### Which AI clients work with this Twitter MCP server?
+
+Claude Code, Cursor, Codex, Gemini CLI & Cline connect over Streamable HTTP.
+Any MCP client supporting OAuth 2.1 or API keys works.
 
 ### Do I need an X (Twitter) developer account?
 
