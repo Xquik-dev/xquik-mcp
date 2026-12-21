@@ -1,8 +1,8 @@
 # Install Xquik in Cline
 
-Xquik is the world's fastest and cheapest X Twitter data API with the most
-complete X data. It's a hosted remote MCP server. Cline needs no local package,
-build step or API key file.
+Xquik is the world's fastest and cheapest X (Twitter) data API with the most complete X (Twitter) data.
+This hosted X (Twitter) MCP server runs remotely at `https://xquik.com/mcp`.
+Cline needs no local package, build step, or API key file.
 
 ## Add the server
 
@@ -28,9 +28,12 @@ This is the equivalent `cline_mcp_settings.json` entry.
    **Authorize**. Sign in to Xquik in the browser and approve the requested
    access. Cline stores and refreshes the OAuth token.
 
-Leave `headers` out. OAuth replaces API keys, and keys never belong in this
-file. If Cline cannot finish OAuth, follow the
-[API key steps](https://docs.xquik.com/mcp/overview) instead.
+Leave `headers` out. OAuth replaces API keys, and keys never belong in this file.
+If Cline cannot finish OAuth, create a key at [dashboard.xquik.com](https://dashboard.xquik.com/en/api-keys).
+Then follow the [API key steps](https://docs.xquik.com/mcp/overview).
+
+Connect `https://xquik.com/mcp?codemode=false` for 1 native MCP tool per OpenAPI operation.
+See [X (Twitter) rate limits](https://docs.xquik.com/guides/rate-limits) for standard read and write limits.
 
 ## Tools
 

@@ -6,8 +6,9 @@
 This MCP server connects your agent to Xquik.
 
 Use this X (Twitter) MCP server by Xquik to search X (Twitter) & export followers.
-Run X (Twitter) search, search tweets & export X (Twitter) followers over MCP.
-Read X (Twitter) trends, timelines & threads with a pay-per-use X (Twitter) API alternative.
+Run X (Twitter) search, search tweets by date & export X (Twitter) followers over MCP.
+Run X (Twitter) user lookup, scrape tweets & read X (Twitter) trends, timelines & threads.
+Use a pay-per-use X (Twitter) API alternative with X (Twitter) keyword alerts & webhooks.
 Connect Claude Code, Cursor, Codex, Gemini CLI & Cline to monitor X (Twitter) accounts.
 Connect an X account only for write actions & private endpoints such as DMs.
 Public reads need no X (Twitter) developer account or connected X account.
@@ -35,24 +36,51 @@ https://xquik.com/mcp
 Xquik has no free plan.
 Pay-as-you-go credits start at $10 & never expire.
 Reads cost $0.00015 per returned tweet, profile, or follower.
-Monthly plans start at $20 & empty filtered searches cost nothing.
-Compare [X (Twitter) API pricing & cost](https://docs.xquik.com/guides/billing) before your first paid request.
+Monthly plans start at $20, cost up to 20% less & unused credits carry over.
+Active monitors cost 30 credits per hour with 1-second checks.
+Empty filtered searches & repeated pages cost nothing.
+Compare [X (Twitter) API pricing & cost](https://docs.xquik.com/guides/billing) or top up on [billing](https://dashboard.xquik.com/en/billing).
 
 ### Add the X (Twitter) MCP to Claude Code
 
-Add the server with 1 command.
+Add the Claude MCP server with 1 command.
 
 ```bash
 claude mcp add --transport http xquik https://xquik.com/mcp
 ```
 
-Or install the plugin, which adds the Skill too.
+Or install the Claude X (Twitter) MCP plugin, which adds the Skill too.
 
 ```bash
 /plugin install xquik --marketplace Xquik-dev/xquik-mcp
 ```
 
-### Gemini CLI
+### Add the X (Twitter) MCP to Codex
+
+Connect Codex MCP to Xquik over Streamable HTTP.
+
+```bash
+codex mcp add xquik --url https://xquik.com/mcp
+codex mcp login xquik
+```
+
+### Add the X (Twitter) MCP to Cursor
+
+Add Xquik to `~/.cursor/mcp.json` or `.cursor/mcp.json`.
+
+```json
+{
+  "mcpServers": {
+    "xquik": {
+      "url": "https://xquik.com/mcp"
+    }
+  }
+}
+```
+
+### Add the X (Twitter) MCP to Gemini CLI
+
+Install the Gemini CLI MCP extension directly from GitHub.
 
 ```bash
 gemini extensions install https://github.com/Xquik-dev/xquik-mcp
@@ -80,7 +108,8 @@ Show the profile & 10 latest posts of @NASA.
 Estimate an export of @NASA's followers. Don't run it yet.
 ```
 
-Run tweet search, X (Twitter) timeline reads, thread exports & X (Twitter) archive queries.
+Run tweet search, X (Twitter) advanced search, X (Twitter) timeline reads & thread exports.
+Read X (Twitter) archive queries, X (Twitter) profile views & follower lists.
 Next, read the [MCP tools reference](https://docs.xquik.com/mcp/tools) or the [REST API reference](https://docs.xquik.com/api-reference/overview).
 
 <!-- trust:start -->
@@ -106,9 +135,19 @@ Checked on 2026-12-14. See each number with its date & source on [xquik.com/en/b
 | `execute` | Runs JavaScript your agent writes on Xquik's servers to call the API. | The called route's price |
 | `whoami` | Shows the Xquik account this connection uses. | Free |
 
+The default Code Mode endpoint loads these 4 tools in about 2,000 tokens.
+Connect `https://xquik.com/mcp?codemode=false` for 1 native MCP tool per OpenAPI operation.
+Oversized answers return shortened valid JSON with `truncated`, `result_id` & CSV `download_url`.
 The Claude plugin connects to `https://xquik.com/mcp?app=claude`.
 There, `execute` only reads, and `executeWrite` makes changes such as posts and DMs.
 The plugin's `xquik-mcp` Skill teaches your agent the tools, costs & confirmation rules.
+
+## X (Twitter) API rate limits
+
+- Standard X (Twitter) API rate limits allow 500 reads per second.
+- Resource changes allow 6,000 requests per minute, and X (Twitter) actions allow 120.
+- Wait for `Retry-After` or `error.retry_after` after HTTP `429` responses.
+- Read every bucket in the [X (Twitter) rate limits guide](https://docs.xquik.com/guides/rate-limits).
 
 ## Data & privacy
 
@@ -123,6 +162,18 @@ The plugin's `xquik-mcp` Skill teaches your agent the tools, costs & confirmatio
 - The [privacy policy](https://xquik.com/en/privacy) and [terms](https://xquik.com/en/terms) cover what Xquik stores.
 
 ## Questions
+
+### How much does the X (Twitter) MCP server cost?
+
+Discovery tools `docs`, `search`, and `whoami` cost nothing.
+Public tweet, profile, and follower reads cost $0.00015 each on pay-as-you-go credits.
+Monthly plans start at $20, and active monitors cost 30 credits per hour.
+
+### What are the X (Twitter) API rate limits?
+
+Standard buckets allow 500 reads per second and 6,000 changes per minute.
+Connected X (Twitter) actions allow 120 requests per minute.
+Wait for `Retry-After` after HTTP `429`, and check [rate limits](https://docs.xquik.com/guides/rate-limits).
 
 ### Do I need an X (Twitter) developer account?
 
