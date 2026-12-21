@@ -1,11 +1,16 @@
 # X (Twitter) MCP Server & Data API by Xquik
 
-[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)\
+[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
+
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 This MCP server connects your agent to Xquik.
 
 Use this X (Twitter) MCP server by Xquik to search X (Twitter) & export followers.
-Your agent can also monitor accounts, post & send DMs from a connected account.
+Run X (Twitter) search, search tweets & export X (Twitter) followers over MCP.
+Read X (Twitter) trends, timelines & threads with a pay-per-use X (Twitter) API alternative.
+Connect Claude Code, Cursor, Codex, Gemini CLI & Cline to monitor X (Twitter) accounts.
+Connect an X account only for write actions such as posts & DMs.
+Public reads need no X (Twitter) developer account or connected X account.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -28,8 +33,10 @@ https://xquik.com/mcp
 ```
 
 Xquik has no free plan.
-Pay-as-you-go credits start at $10 and never expire.
-See prices in the [billing guide](https://docs.xquik.com/guides/billing) before your first paid request.
+Pay-as-you-go credits start at $10 & never expire.
+Reads cost $0.00015 per returned tweet, profile, or follower.
+Monthly plans start at $20 & empty filtered searches cost nothing.
+Compare [X (Twitter) API pricing & cost](https://docs.xquik.com/guides/billing) before your first paid request.
 
 ### Add the X (Twitter) MCP to Claude Code
 
@@ -59,6 +66,7 @@ Follow [llms-install.md](llms-install.md).
 
 ### Other clients
 
+Create an X (Twitter) API key at [dashboard.xquik.com](https://dashboard.xquik.com/en/api-keys) for API-key clients.
 Read the [MCP setup guide](https://docs.xquik.com/mcp/overview).
 
 ## Search X (Twitter) with the X (Twitter) MCP server
@@ -72,6 +80,7 @@ Show the profile & 10 latest posts of @NASA.
 Estimate an export of @NASA's followers. Don't run it yet.
 ```
 
+Run tweet search, X (Twitter) timeline reads, thread exports & X (Twitter) archive queries.
 Next, read the [MCP tools reference](https://docs.xquik.com/mcp/tools) or the [REST API reference](https://docs.xquik.com/api-reference/overview).
 
 <!-- trust:start -->
@@ -117,20 +126,25 @@ The plugin's `xquik-mcp` Skill teaches your agent the tools, costs & confirmatio
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads need only an Xquik API key.
-Private reads & X (Twitter) account actions need a connected account.
+No. Public reads need only OAuth sign-in or an Xquik API key.
+Connect an X (Twitter) account only for write actions & private endpoints, never public reads.
+
+### Which AI clients work with this X (Twitter) MCP server?
+
+Claude Code, Cursor, Codex, Gemini CLI & Cline connect over Streamable HTTP.
+Any MCP client supporting OAuth 2.1 or an Xquik API key works.
 
 ### Is this the official X API?
 
-No. Xquik runs its own REST API.
-The MCP server calls that API, not the official X API.
+No. Xquik runs an independent X (Twitter) API alternative.
+This X (Twitter) MCP server calls Xquik's REST API, not the official X API.
 
 ## More Xquik tools
 
 - [X (Twitter) scraper API & X (Twitter) MCP server](https://github.com/Xquik-dev/x-twitter-scraper) with REST, MCP & Skill setup.
 - X (Twitter) API SDKs for [TypeScript](https://github.com/Xquik-dev/x-twitter-scraper-typescript), [Python](https://github.com/Xquik-dev/x-twitter-scraper-python), [Go](https://github.com/Xquik-dev/x-twitter-scraper-go) & [Ruby](https://github.com/Xquik-dev/x-twitter-scraper-ruby).
 - X (Twitter) API SDKs for [Java](https://github.com/Xquik-dev/x-twitter-scraper-java), [Kotlin](https://github.com/Xquik-dev/x-twitter-scraper-kotlin), [C#](https://github.com/Xquik-dev/x-twitter-scraper-csharp) & [PHP](https://github.com/Xquik-dev/x-twitter-scraper-php).
-- [Twitter CLI & X CLI](https://github.com/Xquik-dev/x-twitter-scraper-cli) for terminal workflows.
+- [X (Twitter) CLI](https://github.com/Xquik-dev/x-twitter-scraper-cli) for terminal workflows.
 - [X API alternative skill](https://github.com/Xquik-dev/x-api) and [Twitter advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search) with tested examples.
 - Twitter agent plugins for [OpenClaw](https://github.com/Xquik-dev/tweetclaw) & [Hermes Agent](https://github.com/Xquik-dev/hermes-tweet).
 - [X (Twitter) API documentation source](https://github.com/Xquik-dev/xquik-docs) with every public page.
