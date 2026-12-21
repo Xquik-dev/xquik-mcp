@@ -19,7 +19,8 @@ license: MIT
 Never read, copy, log, or store OAuth tokens or API keys.
 Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup).
 Create API keys or set credit caps at [dashboard.xquik.com](https://dashboard.xquik.com/en/api-keys).
-Read [xquik.com/llms.txt](https://xquik.com/llms.txt), [docs.xquik.com/llms.txt](https://docs.xquik.com/llms.txt), [Guest Wallets](https://docs.xquik.com/guides/guest-wallets), and [MPP quickstart](https://docs.xquik.com/mpp/quickstart) for full product, docs, and accountless REST access.
+Read [xquik.com/llms.txt](https://xquik.com/llms.txt), [docs.xquik.com/llms.txt](https://docs.xquik.com/llms.txt), [Guest Wallets](https://docs.xquik.com/guides/guest-wallets), [MPP quickstart](https://docs.xquik.com/mpp/quickstart), and [TwitterAPI.io migration](https://docs.xquik.com/alternatives/twitterapi-io) for full product, docs, migration, and accountless REST access.
+Public reads and search run on Xquik's own infrastructure. Connected X accounts serve only posting and write actions.
 
 ## Tools
 
@@ -35,10 +36,12 @@ Read [xquik.com/llms.txt](https://xquik.com/llms.txt), [docs.xquik.com/llms.txt]
 - `search`, `execute` and `executeWrite` run on Xquik's servers.
 - The sandbox adds auth and an `Idempotency-Key` for writes.
 - On the Claude plugin, `execute` only reads. Use `executeWrite` for changes.
-- Reads cost 1 credit per returned tweet, profile, or follower, at $0.00015 pay-as-you-go.
-- Articles cost 5 credits, AI analysis costs 2 & empty reads cost nothing.
-- X (Twitter) writes cost 10 credits, and text posts cost 30 credits.
-- An active monitor costs 30 credits an hour with 1-second checks.
+- Reads cost 1 credit per returned tweet, profile, or follower, at USD 0.00015 pay-as-you-go (USD 10 minimum for 66,666 credits; never expire).
+- Monthly plans carry over unused credits and include unlimited monitor slots: Starter USD 20/month (140,000 credits), Pro USD 99/month (770,000 credits), Business USD 199/month (1,670,000 credits). No free tier on Xquik or marketplaces.
+- Articles cost 5 credits, AI analysis costs 2 credits per post, and empty or filtered reads cost 0 credits.
+- Posts and replies cost 30 credits plus 2 credits per started MB of media; DMs and standard writes cost 10 credits.
+- An active monitor costs 30 credits an hour with 1-second checks, stored events, and signed webhooks included.
+- For accountless REST reads, Guest Wallets fund USD 10 to USD 250 using a random UUID v4 `Idempotency-Key` from `uuidgen` for eligible paid-read routes. Direct MPP HTTP 402 covers only the 21 fixed-price `x-payment-info` GET routes (USD 0.00075 for X Articles, USD 0.00015 on the other 20 routes) and excludes tweet search, user search, and timelines.
 - Standard limits allow 500 reads/s, 6,000 changes/min & 120 X (Twitter) actions/min.
 - MCP results use snake_case fields and Unix timestamps.
 - Lists return `has_more` & `next_cursor`. Send `next_cursor` back unchanged as `cursor`.
@@ -49,7 +52,7 @@ Read [xquik.com/llms.txt](https://xquik.com/llms.txt), [docs.xquik.com/llms.txt]
 ## Consent rules
 
 - Run `docs`, `search` & `whoami` without confirmation.
-- Private reads, metered bulk jobs, persistent resources & state changes need
+- Metered bulk jobs, persistent resources & state changes need
   the user's yes. Show the exact path, method & payload first.
 - Estimate an extraction with `POST /api/v1/extractions/estimate` before you
   create it.
