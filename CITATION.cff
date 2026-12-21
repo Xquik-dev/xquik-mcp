@@ -4,7 +4,7 @@ title: Xquik Twitter MCP server
 type: software
 abstract: >-
   Twitter MCP server & X MCP plugin for Xquik. AI agents search tweets and
-  read profiles, followers & trends through the Xquik X Twitter data API.
+  read profiles, followers & trends through the Xquik X (Twitter) data API.
 authors:
   - name: Xquik
     website: https://xquik.com
