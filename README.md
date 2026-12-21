@@ -9,7 +9,7 @@ Use this X (Twitter) MCP server by Xquik to search X (Twitter) & export follower
 Run X (Twitter) search, search tweets & export X (Twitter) followers over MCP.
 Read X (Twitter) trends, timelines & threads with a pay-per-use X (Twitter) API alternative.
 Connect Claude Code, Cursor, Codex, Gemini CLI & Cline to monitor X (Twitter) accounts.
-Connect an X account only for write actions such as posts & DMs.
+Connect an X account only for write actions & private endpoints such as DMs.
 Public reads need no X (Twitter) developer account or connected X account.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
