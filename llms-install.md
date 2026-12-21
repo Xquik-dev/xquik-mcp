@@ -29,10 +29,14 @@ This is the equivalent `cline_mcp_settings.json` entry.
    access. Cline stores and refreshes the OAuth token.
 
 Leave `headers` out. OAuth replaces API keys, and keys never belong in this file.
+Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup).
 If Cline cannot finish OAuth, create a key at [dashboard.xquik.com](https://dashboard.xquik.com/en/api-keys).
 Then follow the [API key steps](https://docs.xquik.com/mcp/overview).
 
 Connect `https://xquik.com/mcp?codemode=false` for 1 native MCP tool per OpenAPI operation.
+Pay-as-you-go reads cost $0.00015 per result.
+For accountless REST access, read [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) or the [MPP quickstart](https://docs.xquik.com/mpp/quickstart).
+Read [xquik.com/llms.txt](https://xquik.com/llms.txt) and [docs.xquik.com/llms.txt](https://docs.xquik.com/llms.txt) for the full Xquik index.
 See [X (Twitter) rate limits](https://docs.xquik.com/guides/rate-limits) for standard read and write limits.
 
 ## Tools

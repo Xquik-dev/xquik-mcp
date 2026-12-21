@@ -3,7 +3,7 @@
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
-This MCP server connects your agent to Xquik.
+This MCP server connects your agent to the Xquik X (Twitter) data API.
 
 Use this X (Twitter) MCP server by Xquik to search X (Twitter) & export followers.
 Run X (Twitter) search, search tweets by date & export X (Twitter) followers over MCP.
@@ -94,8 +94,16 @@ Follow [llms-install.md](llms-install.md).
 
 ### Other clients
 
+Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup).
 Create an X (Twitter) API key at [dashboard.xquik.com](https://dashboard.xquik.com/en/api-keys) for API-key clients.
 Read the [MCP setup guide](https://docs.xquik.com/mcp/overview).
+
+## Guest wallet & MPP accountless access
+
+Need accountless REST access for scripts or autonomous agents?
+Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) start at $10 with no signup.
+Eligible public reads cost $0.00015 per result through the Bearer flow.
+For per-call HTTP 402 reads with Tempo USDC, follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart).
 
 ## Search X (Twitter) with the X (Twitter) MCP server
 
@@ -203,6 +211,7 @@ This X (Twitter) MCP server calls Xquik's REST API, not the official X API.
 - Twitter integrations for [Terraform](https://github.com/Xquik-dev/terraform-provider-x-twitter-scraper), [Convex](https://github.com/Xquik-dev/xquik-convex), [Supabase](https://github.com/Xquik-dev/xquik-supabase) & [Strapi](https://github.com/Xquik-dev/strapi-plugin-xquik).
 - X (Twitter) MCP for [VS Code](https://github.com/Xquik-dev/xquik-vscode) & [Raycast](https://github.com/Xquik-dev/xquik-raycast).
 - [Xquik X API & Twitter scraper](https://xquik.com) and the [X (Twitter) API documentation](https://docs.xquik.com/api-reference/overview).
+- [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
 
 ## Create a support ticket
 
@@ -240,6 +249,6 @@ MCP sets this header automatically.
 ## Help
 
 - Email [support@xquik.com](mailto:support@xquik.com).
-- Read the [MCP docs](https://docs.xquik.com/mcp/overview).
+- Read the [MCP docs](https://docs.xquik.com/mcp/overview), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt).
 
 Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.

@@ -17,7 +17,9 @@ license: MIT
 | Auth | OAuth 2.1 with S256 PKCE, or `x-api-key` fallback |
 
 Never read, copy, log, or store OAuth tokens or API keys.
+Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup).
 Create API keys or set credit caps at [dashboard.xquik.com](https://dashboard.xquik.com/en/api-keys).
+Read [xquik.com/llms.txt](https://xquik.com/llms.txt), [docs.xquik.com/llms.txt](https://docs.xquik.com/llms.txt), [Guest Wallets](https://docs.xquik.com/guides/guest-wallets), and [MPP quickstart](https://docs.xquik.com/mpp/quickstart) for full product, docs, and accountless REST access.
 
 ## Tools
 
@@ -33,7 +35,7 @@ Create API keys or set credit caps at [dashboard.xquik.com](https://dashboard.xq
 - `search`, `execute` and `executeWrite` run on Xquik's servers.
 - The sandbox adds auth and an `Idempotency-Key` for writes.
 - On the Claude plugin, `execute` only reads. Use `executeWrite` for changes.
-- Reads cost 1 credit per returned tweet, profile, or follower ($0.00015 PAYG).
+- Reads cost 1 credit per returned tweet, profile, or follower, at $0.00015 pay-as-you-go.
 - Articles cost 5 credits, AI analysis costs 2 & empty reads cost nothing.
 - X (Twitter) writes cost 10 credits, and text posts cost 30 credits.
 - An active monitor costs 30 credits an hour with 1-second checks.
