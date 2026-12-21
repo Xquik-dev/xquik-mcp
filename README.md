@@ -69,11 +69,11 @@ Or install the Claude X (Twitter) MCP plugin, which adds the Skill too.
 
 ### Add the X (Twitter) MCP to Codex
 
-Connect Codex MCP to Xquik over Streamable HTTP.
+Connect Codex MCP to Xquik over Streamable HTTP with an Xquik API key.
 
 ```bash
-codex mcp add xquik --url https://xquik.com/mcp
-codex mcp login xquik
+export XQUIK_API_KEY="xq_your_api_key_here"
+codex mcp add xquik --url https://xquik.com/mcp --bearer-token-env-var XQUIK_API_KEY
 ```
 
 ### Add the X (Twitter) MCP to Cursor
@@ -120,7 +120,7 @@ Create a hosted checkout after explicit confirmation with a cryptographically ra
 
 ```bash
 idempotency_key=$(uuidgen | tr '[:upper:]' '[:lower:]')
-response=$(curl -sS -X POST https://xquik.com/api/v1/guest-wallets \
+response=$(curl -fsS -X POST https://xquik.com/api/v1/guest-wallets \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: $idempotency_key" \
   -d '{"amount_minor": 1000, "currency": "usd"}')
