@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: If you use Xquik Twitter MCP server, cite it using this metadata.
-title: Xquik Twitter MCP server
+message: If you use Xquik X (Twitter) MCP server, cite it using this metadata.
+title: Xquik X (Twitter) MCP Server & Data API
 type: software
 abstract: >-
   Twitter MCP server & X MCP plugin for Xquik. AI agents search tweets and

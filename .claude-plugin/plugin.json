@@ -35,6 +35,9 @@
     "twitter-monitoring",
     "ai-agents",
     "mcp",
-    "social-listening"
+    "social-listening",
+    "pay-per-use",
+    "guest-wallets",
+    "mpp"
   ]
 }

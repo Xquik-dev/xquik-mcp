@@ -10,6 +10,8 @@
   "repository": "https://github.com/Xquik-dev/xquik-mcp",
   "license": "MIT",
   "keywords": [
+    "x-data-api",
+    "twitter-data-api",
     "x-api",
     "twitter-api",
     "twitter-mcp",
@@ -26,7 +28,10 @@
     "twitter-followers",
     "twitter-monitoring",
     "ai-agents",
-    "mcp"
+    "mcp",
+    "pay-per-use",
+    "guest-wallets",
+    "mpp"
   ],
   "logo": "assets/logo.png",
   "skills": "./skills/",
