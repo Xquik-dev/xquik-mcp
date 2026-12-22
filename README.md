@@ -1,4 +1,4 @@
-# X (Twitter) MCP Server & Data API by Xquik
+# X (Twitter) MCP server & data API by Xquik
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
@@ -33,24 +33,52 @@ Sign in through your client, and OAuth handles the token.
 https://xquik.com/mcp
 ```
 
-Xquik is the cheapest X (Twitter) data API, with no subscription needed and no free tier on Xquik or marketplaces.
+Xquik is the cheapest X (Twitter) data API and MCP server, with no subscription needed and no free tier on Xquik or marketplaces.
+Xquik charges only for delivered, unique, filter-matching results.
 
-- **Pay-as-you-go.** USD 0.00015 per credit, or USD 0.15 per 1,000 results. The minimum top-up is USD 10 for 66,666 credits, and credits never expire.
-- **Starter plan.** USD 20 per month for 140,000 credits (USD 0.00014 per credit). Unused credits carry over and monitor slots are unlimited.
-- **Pro plan.** USD 99 per month for 770,000 credits (USD 0.00013 per credit). Unused credits carry over and monitor slots are unlimited.
-- **Business plan.** USD 199 per month for 1,670,000 credits (USD 0.00012 per credit, up to 20% less than pay-as-you-go). Unused credits carry over and monitor slots are unlimited.
-- **Public reads.** 1 credit per delivered tweet, profile, reply, follower, or trends list. X Articles cost 5 credits per call, and AI analysis costs 2 credits per analyzed post.
-- **Posts and replies.** 30 credits per text post or reply, plus 2 credits per started MB of attached media.
-- **DMs and standard writes.** 10 credits per completed DM, like, repost, bookmark, or follow.
-- **Active monitors.** 30 credits per active monitor-hour. 1-second checks, stored events, and signed webhooks are included.
-- **Zero-charge guarantee.** 0 credits on empty, failed, duplicate, or filtered searches.
+### Provider comparison
+
+| Provider | MCP server | Tweet read pricing | Monthly commitment | Status and access |
+| --- | --- | --- | --- | --- |
+| Xquik | Remote Streamable HTTP at `https://xquik.com/mcp` (4 Code Mode tools in ~2,000 tokens, or `?codemode=false` native tools) | USD 0.00015 PAYG (USD 0.15 per 1,000), down to USD 0.119 per 1,000 on Business | None (USD 10 PAYG top-up, or plans from USD 20 per month) | Live. OAuth 2.1 or API key, 0 credits on empty calls, reads + writes + monitors + exports |
+| Official X API pay-per-use | No hosted remote MCP server | USD 0.005 per post read (USD 5.00 per 1,000, 33x Xquik), USD 0.010 per user or follower (66x Xquik), verified 2026-12-21 on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) | None, up to 3,000,000 monthly post reads before Enterprise | Live. Requires an official X (Twitter) developer account |
+| Official X API Basic (legacy tier) | No hosted remote MCP server | Fixed monthly bundle | USD 200 per month | Deprecated by X in favor of pay-per-use credits on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) |
+| Official X API Pro (legacy tier) | No hosted remote MCP server | Fixed monthly bundle | USD 5,000 per month | Deprecated by X in favor of pay-per-use credits on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) |
+| TwitterAPI.io | Previously 12 read-only MCP tools | Previously USD 0.00015 per tweet, USD 0.00015 minimum per empty call | Discontinued | Permanently shut down on 2026-12-19 (`HTTP 410 service_discontinued`) |
+
+### Xquik plans and credit costs
+
+| Plan or operation | Price or credit cost | Effective rate | Notes |
+| --- | --- | --- | --- |
+| Pay-as-you-go (PAYG) top-up | USD 10 for 66,666 credits | USD 0.00015 per credit, or USD 0.15 per 1,000 | Credits never expire. |
+| Starter plan | USD 20 per month for 140,000 credits | USD 0.143 per 1,000 | Saves 4% versus PAYG. Unused credits carry over and monitor slots are unlimited. |
+| Pro plan | USD 99 per month for 770,000 credits | USD 0.129 per 1,000 | Saves 14% versus PAYG. Unused credits carry over and monitor slots are unlimited. |
+| Business plan | USD 199 per month for 1,670,000 credits | USD 0.119 per 1,000 | Saves 20% versus PAYG. Unused credits carry over and monitor slots are unlimited. |
+| Public reads | 1 credit per delivered result | USD 0.00015 PAYG | Tweets, profiles, followers, replies, and trends. X Articles cost 5 credits. AI post analysis costs 2. |
+| Standard writes and DMs | 10 credits per completed call | USD 0.0015 PAYG | DMs, likes, reposts, bookmarks, deletes, and follows. |
+| Create post or reply | 30 credits text-only | USD 0.0045 PAYG | Adds 2 credits per started MB of attached media. |
+| Active 1-second monitor | 30 credits per active monitor-hour | USD 0.108 a day PAYG | 1-second checks, stored events, and signed webhooks included. |
+| Discovery tools, empty, failed, or filtered calls | 0 credits | USD 0 | `docs`, `search`, `whoami`, empty searches, duplicates, and failed calls cost nothing. |
 
 Compare [X (Twitter) API pricing & cost](https://docs.xquik.com/guides/billing) or top up on [billing](https://dashboard.xquik.com/en/billing).
 
 ### Migrating from TwitterAPI.io
 
-TwitterAPI.io permanently shut down on 2026-12-19 (`410 service_discontinued`).
-Xquik is the fastest, cheapest drop-in TwitterAPI.io alternative with a remote Twitter MCP and X MCP server at `https://xquik.com/mcp`, the same `x-api-key` header, and `next_cursor` pagination at USD 0.00015 per unique, delivered, filter-matching result with 0 credits on empty calls.
+TwitterAPI.io permanently shut down on 2026-12-19 (`HTTP 410 service_discontinued`), taking down its REST API and 12-tool read-only MCP server.
+Xquik is the fastest, cheapest drop-in TwitterAPI.io alternative with a remote X (Twitter) MCP server at `https://xquik.com/mcp`, the same `x-api-key` header, and `next_cursor` pagination at USD 0.00015 per unique, delivered, filter-matching result with 0 credits on empty calls.
+
+| Shut-down TwitterAPI.io route | Xquik MCP `execute` path & REST route (`https://xquik.com/api/v1`) |
+| --- | --- |
+| `GET /twitter/tweet/advanced_search` | `GET /api/v1/x/tweets/search` |
+| `GET /twitter/tweets` | `GET /api/v1/x/tweets?ids=...` |
+| `GET /twitter/tweet/replies` | `GET /api/v1/x/tweets/{id}/replies` |
+| `GET /twitter/user/info` | `GET /api/v1/x/users/{id}` |
+| `GET /twitter/user/last_tweets` | `GET /api/v1/x/users/{id}/tweets` |
+| `GET /twitter/user/followers` / `/followings` | `GET /api/v1/x/users/{id}/followers` / `/following` |
+| `GET /twitter/trends` | `GET /api/v1/x/trends` |
+| `GET /twitter/article` | `GET /api/v1/x/articles/{tweetId}` |
+| `POST /oapi/tweet_filter/add_rule` | `POST /api/v1/monitors/keywords` & `POST /api/v1/webhooks` |
+
 Follow the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io).
 
 ### Add the X (Twitter) MCP to Claude Code
@@ -112,7 +140,7 @@ Read the [MCP setup guide](https://docs.xquik.com/mcp/overview).
 
 ## Guest wallet & MPP accountless access
 
-### Prepaid Guest Wallets
+### Prepaid guest wallets
 
 Need accountless REST access for tweet search, user search, timelines, or follower reads in scripts or autonomous agents?
 Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) fund from USD 10 to USD 250 with no Xquik signup, at USD 0.00015 per credit.
@@ -153,6 +181,65 @@ Estimate an export of @NASA's followers. Don't run it yet.
 
 Run tweet search, X (Twitter) advanced search, X (Twitter) timeline reads & thread exports.
 Read X (Twitter) archive queries, X (Twitter) profile views & follower lists.
+
+### MCP tool snippets
+
+Discover tweet operations with `search` (free, no network call).
+
+```js
+async (spec) =>
+  Object.keys(spec.paths).filter((path) => path.includes("/x/tweets"))
+```
+
+Run a bounded tweet search with `execute` (1 credit per delivered tweet).
+
+```js
+async () =>
+  xquik.request({
+    path: "/api/v1/x/tweets/search",
+    query: { q: "from:NASA", limit: 10 },
+  })
+```
+
+### Companion REST snippets
+
+Use the same route directly over HTTP with `XQUIK_API_KEY`.
+
+```bash
+curl -fsS --get "https://xquik.com/api/v1/x/tweets/search" \
+  -H "x-api-key: $XQUIK_API_KEY" \
+  --data-urlencode "q=from:NASA" \
+  --data-urlencode "limit=10"
+```
+
+```ts
+const url = new URL("https://xquik.com/api/v1/x/tweets/search");
+url.searchParams.set("q", "from:NASA");
+url.searchParams.set("limit", "10");
+
+const response = await fetch(url, {
+  headers: { "x-api-key": process.env.XQUIK_API_KEY ?? "" },
+});
+if (!response.ok) {
+  throw new Error(`${response.status}: ${await response.text()}`);
+}
+const { tweets, has_next_page, next_cursor } = await response.json();
+```
+
+```python
+import os
+import requests
+
+response = requests.get(
+    "https://xquik.com/api/v1/x/tweets/search",
+    params={"q": "from:NASA", "limit": 10},
+    headers={"x-api-key": os.environ["XQUIK_API_KEY"]},
+    timeout=30,
+)
+response.raise_for_status()
+tweets = response.json()["tweets"]
+```
+
 Next, read the [MCP tools reference](https://docs.xquik.com/mcp/tools) or the [REST API reference](https://docs.xquik.com/api-reference/overview).
 
 <!-- trust:start -->
@@ -211,7 +298,7 @@ The plugin's `xquik-mcp` Skill teaches your agent the tools, costs & confirmatio
 Discovery tools `docs`, `search`, and `whoami` cost nothing.
 Public tweet, profile, and follower reads cost 1 credit each, at USD 0.00015 on pay-as-you-go credits (USD 10 minimum for 66,666 credits, never expire).
 Starter (USD 20/month for 140,000 credits), Pro (USD 99/month for 770,000 credits), and Business (USD 199/month for 1,670,000 credits) include unlimited monitor slots and credit carry-over, with no free tier on Xquik or marketplaces.
-Posts and replies cost 30 credits plus 2 credits per started MB of media, DMs and standard writes cost 10 credits, active monitors cost 30 credits per hour, and empty or filtered calls cost 0 credits.
+A text tweet or reply costs 30 credits plus 2 credits per started MB of media, DMs and standard writes cost 10 credits, active monitors cost 30 credits per hour, and empty or filtered calls cost 0 credits.
 
 ### What are the X (Twitter) API rate limits?
 
