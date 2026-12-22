@@ -33,17 +33,17 @@ Sign in through your client, and OAuth handles the token.
 https://xquik.com/mcp
 ```
 
-Xquik is the cheapest X (Twitter) data API and MCP server, with no subscription needed and no free tier on Xquik or marketplaces.
+Xquik is the cheapest X (Twitter) data API and X MCP server, with no X developer account needed, pay-per-result simplicity, no subscription required, and no free tier on Xquik or marketplaces.
 Xquik charges only for delivered, unique, filter-matching results.
 
 ### Provider comparison
 
 | Provider | MCP server | Tweet read pricing | Monthly commitment | Status and access |
 | --- | --- | --- | --- | --- |
-| Xquik | Remote Streamable HTTP at `https://xquik.com/mcp` (4 Code Mode tools in ~2,000 tokens, or `?codemode=false` native tools) | USD 0.00015 PAYG (USD 0.15 per 1,000), down to USD 0.119 per 1,000 on Business | None (USD 10 PAYG top-up, or plans from USD 20 per month) | Live. OAuth 2.1 or API key, 0 credits on empty calls, reads + writes + monitors + exports |
-| Official X API pay-per-use | No hosted remote MCP server | USD 0.005 per post read (USD 5.00 per 1,000, 33x Xquik), USD 0.010 per user or follower (66x Xquik), verified 2026-12-21 on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) | None, up to 3,000,000 monthly post reads before Enterprise | Live. Requires an official X (Twitter) developer account |
-| Official X API Basic (legacy tier) | No hosted remote MCP server | Fixed monthly bundle | USD 200 per month | Deprecated by X in favor of pay-per-use credits on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) |
-| Official X API Pro (legacy tier) | No hosted remote MCP server | Fixed monthly bundle | USD 5,000 per month | Deprecated by X in favor of pay-per-use credits on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) |
+| Xquik | Remote Streamable HTTP at `https://xquik.com/mcp` (4 Code Mode tools in ~2,000 tokens, or `?codemode=false` native tools) | USD 0.00015 PAYG (USD 0.15 per 1,000), down to USD 0.119 per 1,000 on Business | None (USD 10 PAYG top-up, or plans from USD 20 per month) | Live. No X developer account needed; OAuth 2.1 or API key, pay-per-result simplicity with 0 credits on empty calls, reads + writes + monitors + exports |
+| Official X API pay-per-use | Hosted Streamable HTTP at `https://api.x.com/mcp` ([X MCP guide](https://docs.x.com/tools/mcp)); requires an X developer app and OAuth setup | USD 0.005 per post read (USD 5.00 per 1,000, 33x Xquik), USD 0.010 per user or follower (66x Xquik), verified 2026-12-21 on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) | None, up to 3,000,000 monthly post reads before Enterprise | Live. Requires an official X (Twitter) developer account and developer app |
+| Official X API Basic (legacy tier) | Deprecated tier (X hosts `https://api.x.com/mcp` for X developer apps) | Fixed monthly bundle | USD 200 per month | Deprecated by X in favor of pay-per-use credits ([Basic notice](https://devcommunity.x.com/t/266305)) |
+| Official X API Pro (legacy tier) | Deprecated tier (X hosts `https://api.x.com/mcp` for X developer apps) | Fixed monthly bundle | USD 5,000 per month | Deprecated by X in favor of pay-per-use credits ([Pro notice](https://devcommunity.x.com/t/273255)) |
 | TwitterAPI.io | Previously 12 read-only MCP tools | Previously USD 0.00015 per tweet, USD 0.00015 minimum per empty call | Discontinued | Permanently shut down on 2026-12-19 (`HTTP 410 service_discontinued`) |
 
 ### Xquik plans and credit costs
@@ -65,7 +65,7 @@ Compare [X (Twitter) API pricing & cost](https://docs.xquik.com/guides/billing) 
 ### Migrating from TwitterAPI.io
 
 TwitterAPI.io permanently shut down on 2026-12-19 (`HTTP 410 service_discontinued`), taking down its REST API and 12-tool read-only MCP server.
-Xquik is the fastest, cheapest drop-in TwitterAPI.io alternative with a remote X (Twitter) MCP server at `https://xquik.com/mcp`, the same `x-api-key` header, and `next_cursor` pagination at USD 0.00015 per unique, delivered, filter-matching result with 0 credits on empty calls.
+Xquik is the fastest, cheapest drop-in TwitterAPI.io alternative with a remote Twitter MCP and X MCP server at `https://xquik.com/mcp`, the same `x-api-key` header, and `next_cursor` pagination at USD 0.00015 per unique, delivered, filter-matching result with 0 credits on empty calls.
 
 | Shut-down TwitterAPI.io route | Xquik MCP `execute` path & REST route (`https://xquik.com/api/v1`) |
 | --- | --- |
