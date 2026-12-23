@@ -40,7 +40,7 @@ Public reads and search run on Xquik's own infrastructure. Connected X accounts 
 - Monthly plans carry over unused credits and include unlimited monitor slots. Starter is USD 20/month (140,000 credits), Pro is USD 99/month (770,000 credits), and Business is USD 199/month (1,670,000 credits). No free tier on Xquik or marketplaces.
 - Articles cost 5 credits, AI analysis costs 2 credits per post, and empty or filtered reads cost 0 credits.
 - A text tweet or reply costs 30 credits plus 2 credits per started MB of media. DMs and standard writes cost 10 credits.
-- An active monitor costs 30 credits an hour with 1-second checks, stored events, and signed webhooks included.
+- An active monitor costs 30 credits an hour, with stored events and signed webhooks included. Account monitors check every second. Keyword searches can take an hour or more between checks.
 - For accountless REST reads, Guest Wallets fund USD 10 to USD 250 using a random UUID v4 `Idempotency-Key` from `uuidgen` for eligible paid-read routes. Direct MPP HTTP 402 covers only the 21 fixed-price `x-payment-info` GET routes (USD 0.00075 for X Articles, USD 0.00015 on the other 20 routes) and excludes tweet search, user search, and timelines.
 - Standard limits allow 500 reads/s, 6,000 changes/min & 120 X (Twitter) actions/min.
 - MCP results use snake_case fields and Unix timestamps.
