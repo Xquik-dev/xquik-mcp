@@ -33,7 +33,7 @@ Sign in through your client, and OAuth handles the token.
 https://xquik.com/mcp
 ```
 
-Xquik is the cheapest X (Twitter) data API and X MCP server, with no X (Twitter) developer account needed, pay-per-result simplicity, no subscription required, and no free tier on Xquik or marketplaces.
+Xquik is the cheapest X (Twitter) data API and X MCP server, with no X developer account needed, pay-per-result simplicity, no subscription required, and no free tier on Xquik or marketplaces.
 Xquik charges only for delivered, unique, filter-matching results.
 
 ### Provider comparison
@@ -58,7 +58,7 @@ Xquik charges only for delivered, unique, filter-matching results.
 | Trends (`GET /api/v1/x/trends`) | 1 credit per request | USD 0.00015 PAYG | Up to 50 trends per request. |
 | Standard writes and DMs | 10 credits per completed call | USD 0.0015 PAYG | DMs, likes, reposts, bookmarks, deletes, and follows. |
 | Create post or reply | 30 credits text-only | USD 0.0045 PAYG | Adds 2 credits per started MB of attached media. |
-| Active 1-second monitor | 30 credits per active monitor-hour | USD 0.108 a day PAYG | 1-second checks, stored events, and signed webhooks included. |
+| Active monitor | 30 credits per active monitor-hour | USD 0.108 a day PAYG | Stored events and signed webhooks included. Account monitors check every second. |
 | Discovery tools, empty, failed, or filtered calls | 0 credits | USD 0 | `docs`, `search`, `whoami`, empty searches, duplicates, and failed calls cost nothing. |
 
 Compare [X (Twitter) API pricing & cost](https://docs.xquik.com/guides/billing) or top up on [billing](https://dashboard.xquik.com/en/billing).
