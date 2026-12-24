@@ -20,7 +20,7 @@ Xquik is independent and not affiliated with X Corp.
 
 <!-- trust:win:start -->
 
-The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.15 per 1,000. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.173 per 1,000. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
+The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.00015 per tweet. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.000173 per tweet. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
 
 <!-- trust:win:end -->
 
@@ -40,8 +40,8 @@ Xquik charges only for delivered, unique, filter-matching results.
 
 | Provider | MCP server | Tweet read pricing | Monthly commitment | Status and access |
 | --- | --- | --- | --- | --- |
-| Xquik | Remote Streamable HTTP at `https://xquik.com/mcp` (4 Code Mode tools in ~2,000 tokens, or `?codemode=false` native tools) | USD 0.00015 PAYG (USD 0.15 per 1,000), down to USD 0.119 per 1,000 on Business | None (USD 10 PAYG top-up, or plans from USD 20 per month) | Live. No X (Twitter) developer account needed. OAuth 2.1 or API key, pay-per-result simplicity with 0 credits on empty calls, and reads, writes, monitors, and exports |
-| Official X API pay-per-use | Hosted Streamable HTTP at `https://api.x.com/mcp` ([X MCP guide](https://docs.x.com/tools/mcp)). Requires an X developer app and OAuth setup | USD 0.005 per post read (USD 5.00 per 1,000, 33x Xquik), USD 0.010 per user or follower (66x Xquik), verified 2026-12-21 on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) | None, up to 3,000,000 monthly post reads before Enterprise | Live. Requires an official X (Twitter) developer account and developer app |
+| Xquik | Remote Streamable HTTP at `https://xquik.com/mcp` (4 Code Mode tools in ~2,000 tokens, or `?codemode=false` native tools) | USD 0.00015 per result PAYG, down to USD 0.00012 per result on Business | None (USD 10 PAYG top-up, or plans from USD 20 per month) | Live. No X (Twitter) developer account needed. OAuth 2.1 or API key, pay-per-result simplicity with 0 credits on empty calls, and reads, writes, monitors, and exports |
+| Official X API pay-per-use | Hosted Streamable HTTP at `https://api.x.com/mcp` ([X MCP guide](https://docs.x.com/tools/mcp)). Requires an X developer app and OAuth setup | USD 0.005 per post read (33x Xquik), USD 0.010 per user or follower (66x Xquik), verified 2026-12-21 on [docs.x.com](https://docs.x.com/x-api/getting-started/pricing) | None, up to 3,000,000 monthly post reads before Enterprise | Live. Requires an official X (Twitter) developer account and developer app |
 | Official X API Basic (legacy tier) | Deprecated tier (X hosts `https://api.x.com/mcp` for X developer apps) | Fixed monthly bundle | USD 200 per month | Deprecated by X in favor of pay-per-use credits ([Basic notice](https://devcommunity.x.com/t/266305)) |
 | Official X API Pro (legacy tier) | Deprecated tier (X hosts `https://api.x.com/mcp` for X developer apps) | Fixed monthly bundle | USD 5,000 per month | Deprecated by X in favor of pay-per-use credits ([Pro notice](https://devcommunity.x.com/t/273255)) |
 | TwitterAPI.io | Previously 12 read-only MCP tools | Previously USD 0.00015 per tweet, USD 0.00015 minimum per empty call | Discontinued | Permanently shut down on 2026-12-19 (`HTTP 410 service_discontinued`) |
@@ -50,10 +50,10 @@ Xquik charges only for delivered, unique, filter-matching results.
 
 | Plan or operation | Price or credit cost | Effective rate | Notes |
 | --- | --- | --- | --- |
-| Pay-as-you-go (PAYG) top-up | USD 10 for 66,666 credits | USD 0.00015 per credit, or USD 0.15 per 1,000 | Credits never expire. |
-| Starter plan | USD 20 per month for 140,000 credits | USD 0.143 per 1,000 | Saves 4% versus PAYG. Unused credits carry over and monitor slots are unlimited. |
-| Pro plan | USD 99 per month for 770,000 credits | USD 0.129 per 1,000 | Saves 14% versus PAYG. Unused credits carry over and monitor slots are unlimited. |
-| Business plan | USD 199 per month for 1,670,000 credits | USD 0.119 per 1,000 | Saves 20% versus PAYG. Unused credits carry over and monitor slots are unlimited. |
+| Pay-as-you-go (PAYG) top-up | USD 10 for 66,666 credits | USD 0.00015 per credit | Credits never expire. |
+| Starter plan | USD 20 per month for 140,000 credits | USD 0.000143 per result | Saves 4% versus PAYG. Unused credits carry over and monitor slots are unlimited. |
+| Pro plan | USD 99 per month for 770,000 credits | USD 0.000129 per result | Saves 14% versus PAYG. Unused credits carry over and monitor slots are unlimited. |
+| Business plan | USD 199 per month for 1,670,000 credits | USD 0.00012 per result | Saves 20% versus PAYG. Unused credits carry over and monitor slots are unlimited. |
 | Public reads | 1 credit per delivered result | USD 0.00015 PAYG | Tweets, profiles, followers, and replies. X Articles cost 5 credits. AI post analysis costs 2. |
 | Trends (`GET /api/v1/x/trends`) | 1 credit per request | USD 0.00015 PAYG | Up to 50 trends per request. |
 | Standard writes and DMs | 10 credits per completed call | USD 0.0015 PAYG | DMs, likes, reposts, bookmarks, deletes, and follows. |
