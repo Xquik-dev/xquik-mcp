@@ -7,6 +7,16 @@ Public reads need no X developer account and no connected X account. Posting and
 
 Point your MCP client at `https://xquik.com/mcp` over Streamable HTTP with OAuth 2.1 or an Xquik API key.
 
+### One-command install
+
+Install Xquik into Claude Desktop, Cursor, Windsurf, Claude Code, Codex, VS Code, and other MCP clients with 1 command.
+
+```bash
+npx -y add-mcp https://xquik.com/mcp --name xquik
+```
+
+Add `-g` for a global user configuration, or pass `-a <client>` for 1 client such as `cursor`, `windsurf`, or `claude-desktop`.
+
 ### Claude Code Twitter MCP
 
 ```bash
@@ -16,6 +26,18 @@ claude mcp add --transport http xquik https://xquik.com/mcp
 ### Claude Desktop
 
 Add a custom connector for `https://xquik.com/mcp?app=claude` and finish OAuth 2.1 sign-in.
+For local `claude_desktop_config.json` setups, bridge stdio to Xquik with `mcp-remote`.
+
+```json
+{
+  "mcpServers": {
+    "xquik": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://xquik.com/mcp?app=claude"]
+    }
+  }
+}
+```
 
 ### Cursor
 
@@ -31,6 +53,22 @@ Add Xquik to `~/.cursor/mcp.json` or `.cursor/mcp.json`.
 }
 ```
 
+### Windsurf
+
+Add Xquik to `~/.config/devin/mcp_config.json` or `~/.codeium/windsurf/mcp_config.json`.
+
+```json
+{
+  "mcpServers": {
+    "xquik": {
+      "serverUrl": "https://xquik.com/mcp"
+    }
+  }
+}
+```
+
+Open **Windsurf Settings**, select **Cascade**, open **MCP Servers**, enable `xquik`, and finish OAuth 2.1 sign-in.
+
 ### Codex
 
 ```bash
@@ -42,8 +80,32 @@ codex mcp login xquik
 
 Add a custom MCP app at `https://xquik.com/mcp?app=chatgpt` for read-only OAuth 2.1 access, or `https://xquik.com/mcp` for monitors and approved writes. Read the [ChatGPT MCP guide](https://docs.xquik.com/mcp/chatgpt).
 
+### Stdio clients
+
+Clients that accept only stdio servers connect through `mcp-remote` in 1 command.
+
+```bash
+npx -y mcp-remote https://xquik.com/mcp
+```
+
+Add this entry to a stdio `mcpServers` configuration file and complete OAuth 2.1 in your browser.
+
+```json
+{
+  "mcpServers": {
+    "xquik": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://xquik.com/mcp"]
+    }
+  }
+}
+```
+
+For headless API-key access, store your `Authorization` header in a local file and pass `--header-file` to `mcp-remote`. Never commit API keys to a configuration file.
+
 ### More clients and sister repository
 
+- **VS Code.** Run `code --add-mcp '{"name":"xquik","type":"http","url":"https://xquik.com/mcp"}'` and authorize with OAuth 2.1.
 - **Claude Code plugin.** Run `/plugin install xquik --marketplace Xquik-dev/x-twitter-mcp` to install the MCP server and `xquik-mcp` Skill together.
 - **Gemini CLI.** Run `gemini extensions install https://github.com/Xquik-dev/x-twitter-mcp`, then `/mcp auth xquik`.
 - **Cline.** Follow [llms-install.md](llms-install.md).
@@ -279,6 +341,7 @@ Use a prepaid Guest Wallet or an Xquik API key for search and timeline reads.
 ## Data & privacy
 
 - This repository runs no local code. It has no hooks, scripts or bundled servers.
+- Optional `npx` commands such as `add-mcp` and `mcp-remote` run locally in Node.js and connect to `https://xquik.com/mcp`.
 - Your client sends tool inputs to `xquik.com`.
 - `docs` queries reach a hosted documentation search service.
 - `search`, `execute` and `executeWrite` run your agent's JavaScript on Xquik's servers.
@@ -313,7 +376,9 @@ On `https://xquik.com/mcp?app=claude`, writes use `executeWrite` while `execute`
 
 ### Which AI clients work with this X (Twitter) MCP server?
 
-Claude Code, Claude Desktop, Cursor, Codex, ChatGPT, Gemini CLI, and Cline connect over Streamable HTTP, along with any MCP client supporting OAuth 2.1 or an Xquik API key.
+Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Codex, ChatGPT, Gemini CLI, and Cline connect over Streamable HTTP.
+Stdio-only MCP clients connect through `npx -y mcp-remote https://xquik.com/mcp`.
+Any MCP client that supports OAuth 2.1 or an Xquik API key works.
 
 ### Is this the official X API?
 

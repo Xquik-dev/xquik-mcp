@@ -13,7 +13,7 @@ license: MIT
 | Item | Value |
 | --- | --- |
 | Endpoint | `https://xquik.com/mcp` (Code Mode) or `?codemode=false` (native) |
-| Transport | Streamable HTTP |
+| Transport | Streamable HTTP, or stdio through `npx -y mcp-remote https://xquik.com/mcp` |
 | Auth | OAuth 2.1 with S256 PKCE, or `x-api-key` fallback |
 
 Never read, copy, log, or store OAuth tokens or API keys.
